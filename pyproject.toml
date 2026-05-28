@@ -1,0 +1,11 @@
+[project]
+name = "meow"
+version = "0.1.0"
+description = "猫猫挂机养成陪伴游戏"
+requires-python = ">=3.12"
+dependencies = [
+    "pyside6>=6.6",
+]
+
+[project.scripts]
+meow = "main:main"

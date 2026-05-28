@@ -1,0 +1,82 @@
+[
+  {
+    "breed_id": "tabby",
+    "name": "橘猫",
+    "description": "最常见的家猫之一，性格温顺亲人，橘色毛发是它们的标志。橘猫以贪吃著称，是天生的小胖墩。",
+    "buy_price": 100,
+    "unlock_level": 1,
+    "base_color": "#E8A850"
+  },
+  {
+    "breed_id": "black_cat",
+    "name": "黑猫",
+    "description": "全身漆黑如墨的神秘猫咪。在许多文化中被视为幸运的象征，性格独立而优雅。",
+    "buy_price": 120,
+    "unlock_level": 1,
+    "base_color": "#2D2D2D"
+  },
+  {
+    "breed_id": "white_cat",
+    "name": "白猫",
+    "description": "雪白毛发的优雅猫咪，如同一团行走的棉花。性格温和，喜欢安静地蜷缩在温暖的地方。",
+    "buy_price": 150,
+    "unlock_level": 2,
+    "base_color": "#F5F5F5"
+  },
+  {
+    "breed_id": "siamese",
+    "name": "暹罗猫",
+    "description": "来自泰国的古老品种，以深色的脸部、耳朵和尾巴著称。性格活泼外向，喜欢与人交流。",
+    "buy_price": 300,
+    "unlock_level": 3,
+    "base_color": "#F5DEB3"
+  },
+  {
+    "breed_id": "persian",
+    "name": "波斯猫",
+    "description": "以蓬松长毛和扁平脸型闻名的贵族猫咪。性格温顺慵懒，是天生的室内猫。",
+    "buy_price": 500,
+    "unlock_level": 4,
+    "base_color": "#DEB887"
+  },
+  {
+    "breed_id": "scottish_fold",
+    "name": "折耳猫",
+    "description": "因独特的折叠耳朵而得名，圆圆的大眼睛萌化人心。性格安静甜美，喜欢陪伴主人。",
+    "buy_price": 600,
+    "unlock_level": 5,
+    "base_color": "#C4A882"
+  },
+  {
+    "breed_id": "russian_blue",
+    "name": "俄罗斯蓝猫",
+    "description": "拥有银蓝色短毛和翠绿色眼睛的优雅品种。性格害羞但忠诚，对主人极为依恋。",
+    "buy_price": 800,
+    "unlock_level": 6,
+    "base_color": "#8BA8A8"
+  },
+  {
+    "breed_id": "bengal",
+    "name": "豹猫",
+    "description": "身上带有类似豹纹的斑点或玫瑰花纹，充满野性美。精力充沛，好奇心旺盛。",
+    "buy_price": 1200,
+    "unlock_level": 7,
+    "base_color": "#C49A3C"
+  },
+  {
+    "breed_id": "sphynx",
+    "name": "无毛猫",
+    "description": "几乎没有毛发的独特品种，皮肤温暖柔软。性格极其亲人，是最热情的猫咪之一。",
+    "buy_price": 2000,
+    "unlock_level": 8,
+    "base_color": "#DEB08E"
+  },
+  {
+    "breed_id": "ragdoll",
+    "name": "布偶猫",
+    "description": "体型最大的家猫品种之一，蓝眼睛和半长毛是其标志。性格温顺如布偶，是完美的伴侣猫。",
+    "buy_price": 3000,
+    "unlock_level": 9,
+    "base_color": "#E8D5C4"
+  }
+]

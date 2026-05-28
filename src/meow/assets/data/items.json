@@ -1,0 +1,92 @@
+[
+  {
+    "item_id": "food_basic",
+    "name": "普通猫粮",
+    "category": "food",
+    "description": "简单但管饱的基础猫粮。",
+    "buy_price": 10,
+    "effect_stat": "hunger",
+    "effect_value": 25,
+    "unlock_level": 1
+  },
+  {
+    "item_id": "food_premium",
+    "name": "高级猫粮",
+    "category": "food",
+    "description": "精选食材制作，营养均衡。",
+    "buy_price": 30,
+    "effect_stat": "hunger",
+    "effect_value": 50,
+    "unlock_level": 3
+  },
+  {
+    "item_id": "food_luxury",
+    "name": "顶级猫罐头",
+    "category": "food",
+    "description": "进口食材，猫咪的最爱。",
+    "buy_price": 80,
+    "effect_stat": "hunger",
+    "effect_value": 80,
+    "unlock_level": 6
+  },
+  {
+    "item_id": "toy_feather",
+    "name": "逗猫棒",
+    "category": "toy",
+    "description": "经典逗猫玩具，轻轻一晃就能引起猫咪的兴趣。",
+    "buy_price": 15,
+    "effect_stat": "mood",
+    "effect_value": 25,
+    "unlock_level": 1
+  },
+  {
+    "item_id": "toy_ball",
+    "name": "毛线球",
+    "category": "toy",
+    "description": "五彩缤纷的毛线球，猫咪可以追逐玩耍。",
+    "buy_price": 25,
+    "effect_stat": "mood",
+    "effect_value": 40,
+    "unlock_level": 3
+  },
+  {
+    "item_id": "toy_laser",
+    "name": "激光笔",
+    "category": "toy",
+    "description": "那个红点到底是什么！猫咪根本停不下来。",
+    "buy_price": 60,
+    "effect_stat": "mood",
+    "effect_value": 65,
+    "unlock_level": 5
+  },
+  {
+    "item_id": "medicine_basic",
+    "name": "健康药水",
+    "category": "medicine",
+    "description": "恢复少量健康的基础药品。",
+    "buy_price": 30,
+    "effect_stat": "health",
+    "effect_value": 30,
+    "unlock_level": 2
+  },
+  {
+    "item_id": "medicine_advanced",
+    "name": "强效治疗剂",
+    "category": "medicine",
+    "description": "效果显著的治疗药剂，能快速恢复健康。",
+    "buy_price": 80,
+    "effect_stat": "health",
+    "effect_value": 60,
+    "unlock_level": 4
+  },
+  {
+    "item_id": "medicine_super",
+    "name": "生命精华",
+    "category": "medicine",
+    "description": "珍贵的生命精华，几乎能完全恢复健康。",
+    "buy_price": 200,
+    "effect_stat": "health",
+    "effect_value": 100,
+    "unlock_level": 7
+  }
+]
