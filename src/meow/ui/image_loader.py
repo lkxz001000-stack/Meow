@@ -7,6 +7,7 @@
 import logging
 from pathlib import Path
 
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 
 from meow.models.items import CatBreedDef, ItemDef
@@ -48,7 +49,7 @@ def load_image(path: str, size: tuple[int, int]) -> QPixmap | None:
         logger.warning(f"图片加载失败: {file_path}")
         return None
 
-    scaled = pixmap.scaled(w, h, aspect_ratio=1, transform_mode=1)
+    scaled = pixmap.scaled(w, h, Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation)
     _cache[cache_key] = scaled
     return scaled
 

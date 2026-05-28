@@ -5,7 +5,13 @@
     "description": "最常见的家猫之一，性格温顺亲人，橘色毛发是它们的标志。橘猫以贪吃著称，是天生的小胖墩。",
     "buy_price": 100,
     "unlock_level": 1,
-    "base_color": "#E8A850"
+    "base_color": "#E8A850",
+    "image_paths": {
+      "baby": "cats/橘猫.png",
+      "growth": "cats/橘猫.png",
+      "elder": "cats/橘猫.png",
+      "mature": "cats/橘猫.png"
+    }
   },
   {
     "breed_id": "black_cat",
