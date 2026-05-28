@@ -82,7 +82,7 @@ def load_cat_breeds() -> list[CatBreedDef]:
         except (KeyError, ValueError) as e:
             logger.error(f"解析品种数据失败: {entry} - {e}")
 
-    logger.info(f"已加载 {len(breeds)} 种猫咪品种")
+    # logger.info(f"已加载 {len(breeds)} 种猫咪品种")
     return breeds
 
 

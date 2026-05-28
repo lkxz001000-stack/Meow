@@ -13,6 +13,7 @@ from PySide6.QtCore import Qt
 
 from meow.systems.engine import GameEngine
 from meow.data_loader import get_item_by_id
+from meow.ui.image_loader import load_item_image
 from meow.constants import ItemCategory
 
 logger = logging.getLogger(__name__)
@@ -62,11 +63,25 @@ class InventoryPanel(QDialog):
             card_layout = QVBoxLayout(card)
             card_layout.setContentsMargins(8, 6, 8, 6)
 
-            cat_icons = {"food": "🍽️", "toy": "🎾", "medicine": "💊"}
-            icon = cat_icons.get(item.category.value, "📦")
-            name = QLabel(f"{icon} {item.name}")
-            name.setStyleSheet("font-size: 12px; font-weight: bold;")
-            card_layout.addWidget(name)
+            # 物品图片或 emoji 图标
+            item_pixmap = load_item_image(item, (28, 28))
+            if item_pixmap:
+                icon_label = QLabel()
+                icon_label.setPixmap(item_pixmap)
+                icon_label.setFixedSize(28, 28)
+                name_row = QHBoxLayout()
+                name_row.addWidget(icon_label)
+                name = QLabel(item.name)
+                name.setStyleSheet("font-size: 12px; font-weight: bold;")
+                name_row.addWidget(name)
+                name_row.addStretch()
+                card_layout.addLayout(name_row)
+            else:
+                cat_icons = {"food": "🍽️", "toy": "🎾", "medicine": "💊"}
+                icon = cat_icons.get(item.category.value, "📦")
+                name = QLabel(f"{icon} {item.name}")
+                name.setStyleSheet("font-size: 12px; font-weight: bold;")
+                card_layout.addWidget(name)
 
             qty = QLabel(f"x{slot.quantity}")
             qty.setStyleSheet("font-size: 14px; color: #E88D67; font-weight: bold;")

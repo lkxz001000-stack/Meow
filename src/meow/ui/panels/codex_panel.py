@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt
 
 from meow.systems.engine import GameEngine
 from meow.data_loader import load_items, load_cat_breeds
+from meow.ui.image_loader import load_cat_image, load_item_image
 from meow.constants import ItemCategory
 
 
@@ -71,11 +72,16 @@ class CodexPanel(QDialog):
             card_layout.setContentsMargins(8, 8, 8, 8)
 
             if is_unlocked:
-                # 品种颜色块
-                color_label = QLabel()
-                color_label.setFixedSize(60, 60)
-                color_label.setStyleSheet(f"background-color: {breed.base_color}; border-radius: 10px;")
-                card_layout.addWidget(color_label, alignment=Qt.AlignmentFlag.AlignCenter)
+                # 品种图片或颜色块
+                img_label = QLabel()
+                img_label.setFixedSize(60, 60)
+                img_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                pixmap = load_cat_image(breed, "mature", (60, 60))
+                if pixmap:
+                    img_label.setPixmap(pixmap)
+                else:
+                    img_label.setStyleSheet(f"background-color: {breed.base_color}; border-radius: 10px;")
+                card_layout.addWidget(img_label, alignment=Qt.AlignmentFlag.AlignCenter)
 
                 name = QLabel(breed.name)
                 name.setStyleSheet("font-size: 13px; font-weight: bold;")
@@ -128,6 +134,18 @@ class CodexPanel(QDialog):
             card_layout.setContentsMargins(8, 8, 8, 8)
 
             if is_unlocked:
+                # 物品图片
+                img_label = QLabel()
+                img_label.setFixedSize(40, 40)
+                img_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                item_pixmap = load_item_image(item, (40, 40))
+                if item_pixmap:
+                    img_label.setPixmap(item_pixmap)
+                else:
+                    img_label.setText(item.name[0] if item.name else "?")
+                    img_label.setStyleSheet("font-size: 20px; color: #E88D67; background: #FFF3E0; border-radius: 8px;")
+                card_layout.addWidget(img_label, alignment=Qt.AlignmentFlag.AlignCenter)
+
                 name = QLabel(item.name)
                 name.setStyleSheet("font-size: 13px; font-weight: bold;")
                 name.setAlignment(Qt.AlignmentFlag.AlignCenter)

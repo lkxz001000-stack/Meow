@@ -3,7 +3,7 @@
     "item_id": "food_basic",
     "name": "普通猫粮",
     "category": "food",
-    "description": "简单但管饱的基础猫粮。",
+    "description": "简单但管饱的基础猫粮。味道较为一般。",
     "buy_price": 10,
     "effect_stat": "hunger",
     "effect_value": 25,

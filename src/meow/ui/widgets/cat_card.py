@@ -14,6 +14,7 @@ from PySide6.QtGui import QColor, QPainter
 from meow.models.cat import Cat
 from meow.data_loader import get_breed_by_id, load_cat_breeds
 from meow.ui.widgets.star_display import StarDisplay
+from meow.ui.image_loader import load_cat_image
 
 logger = logging.getLogger(__name__)
 
@@ -68,7 +69,14 @@ class CatCard(QWidget):
         layout.setSpacing(4)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        # 品种颜色块（占位图）
+        # 品种图片（有图片时显示，否则回退到颜色块）
+        self._image_label = QLabel()
+        self._image_label.setFixedSize(80, 80)
+        self._image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._image_label.hide()
+        layout.addWidget(self._image_label, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        # 品种颜色块（占位图，无图片时显示）
         self._color_block = CatColorBlock("#CCCCCC")
         layout.addWidget(self._color_block, alignment=Qt.AlignmentFlag.AlignCenter)
 
@@ -96,16 +104,30 @@ class CatCard(QWidget):
             self._name_label.setText("--")
             self._star_display.set_stars(1)
             self._status_label.setText("")
+            self._image_label.hide()
+            self._color_block.show()
             self._color_block._color = QColor("#EEEEEE")
             self._color_block.update()
             return
 
-        # 更新品种颜色
+        # 更新品种图片或颜色
         breeds = load_cat_breeds()
         breed = get_breed_by_id(breeds, cat.breed_id)
         color = breed.base_color if breed else "#888888"
-        self._color_block._color = QColor(color)
-        self._color_block.update()
+
+        pixmap = None
+        if breed:
+            pixmap = load_cat_image(breed, cat.maturity_stage.value, (80, 80))
+
+        if pixmap:
+            self._image_label.setPixmap(pixmap)
+            self._image_label.show()
+            self._color_block.hide()
+        else:
+            self._image_label.hide()
+            self._color_block.show()
+            self._color_block._color = QColor(color)
+            self._color_block.update()
 
         # 更新文字信息
         self._name_label.setText(cat.name)

@@ -14,13 +14,13 @@ from PySide6.QtWidgets import (
     QComboBox, QMessageBox, QLineEdit, QGroupBox, QGridLayout, QWidget,
 )
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor, QPainter
 
 from meow.systems.engine import GameEngine
 from meow.models.cat import Cat
 from meow.data_loader import get_breed_by_id, load_cat_breeds, get_item_by_id
 from meow.ui.widgets.progress_bar import StatProgressBar
 from meow.ui.widgets.star_display import StarDisplay
+from meow.ui.image_loader import load_cat_image
 from meow.constants import ItemCategory
 
 logger = logging.getLogger(__name__)
@@ -188,9 +188,17 @@ class CatDetailModal(QDialog):
         breed = get_breed_by_id(breeds, cat.breed_id)
         color = breed.base_color if breed else "#888888"
 
-        # 更新颜色块
-        pixmap = self._color_label.pixmap()
-        self._color_label.setStyleSheet(f"background-color: {color}; border-radius: 12px;")
+        # 更新图片或颜色块
+        pixmap = None
+        if breed:
+            pixmap = load_cat_image(breed, cat.maturity_stage.value, (80, 80))
+
+        if pixmap:
+            self._color_label.setPixmap(pixmap)
+            self._color_label.setStyleSheet("border-radius: 12px;")
+        else:
+            self._color_label.clear()
+            self._color_label.setStyleSheet(f"background-color: {color}; border-radius: 12px;")
 
         self._name_edit.setText(cat.name)
         self._star_display.set_stars(cat.star_rating)

@@ -17,6 +17,7 @@ from PySide6.QtCore import Qt
 from meow.systems.engine import GameEngine
 from meow.data_loader import get_item_by_id, get_breed_by_id
 from meow.models.items import ItemDef, CatBreedDef
+from meow.ui.image_loader import load_cat_image, load_item_image
 from meow.constants import ItemCategory
 
 logger = logging.getLogger(__name__)
@@ -136,27 +137,44 @@ class ShopPanel(QDialog):
     def _create_breed_card(self, breed: CatBreedDef) -> QWidget:
         """创建品种购买卡片"""
         card = QWidget()
-        card.setFixedSize(220, 120)
+        card.setFixedSize(220, 140)
         card.setStyleSheet("""
             QWidget {
                 background: #FFF; border: 1px solid #E0D0C0; border-radius: 10px;
             }
         """)
-        layout = QVBoxLayout(card)
+        layout = QHBoxLayout(card)
         layout.setContentsMargins(12, 8, 12, 8)
+
+        # 品种图片
+        img_label = QLabel()
+        img_label.setFixedSize(50, 50)
+        img_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        pixmap = load_cat_image(breed, "baby", (50, 50))
+        if pixmap:
+            img_label.setPixmap(pixmap)
+        else:
+            img_label.setStyleSheet(f"background-color: {breed.base_color}; border-radius: 8px;")
+        layout.addWidget(img_label)
+
+        # 右侧文字和按钮
+        text_layout = QVBoxLayout()
+        text_layout.setSpacing(4)
 
         name_label = QLabel(f"{breed.name}")
         name_label.setStyleSheet("font-size: 14px; font-weight: bold;")
-        layout.addWidget(name_label)
+        text_layout.addWidget(name_label)
 
         desc_label = QLabel(breed.description[:30] + "..." if len(breed.description) > 30 else breed.description)
         desc_label.setStyleSheet("font-size: 11px; color: #888;")
-        layout.addWidget(desc_label)
+        text_layout.addWidget(desc_label)
 
         btn = QPushButton(f"购买 ({breed.buy_price} 金币)")
         btn.setStyleSheet("background-color: #E88D67; color: white; border-radius: 6px; padding: 6px;")
         btn.clicked.connect(lambda checked, b=breed: self._buy_cat(b))
-        layout.addWidget(btn)
+        text_layout.addWidget(btn)
+
+        layout.addLayout(text_layout)
 
         return card
 
@@ -172,11 +190,25 @@ class ShopPanel(QDialog):
         layout = QVBoxLayout(card)
         layout.setContentsMargins(12, 8, 12, 8)
 
-        cat_icons = {"food": "🍽️", "toy": "🎾", "medicine": "💊"}
-        icon = cat_icons.get(item.category.value, "📦")
-        name_label = QLabel(f"{icon} {item.name}")
-        name_label.setStyleSheet("font-size: 14px; font-weight: bold;")
-        layout.addWidget(name_label)
+        # 物品图片或 emoji 图标
+        item_pixmap = load_item_image(item, (32, 32))
+        if item_pixmap:
+            icon_label = QLabel()
+            icon_label.setPixmap(item_pixmap)
+            icon_label.setFixedSize(32, 32)
+            name_row = QHBoxLayout()
+            name_row.addWidget(icon_label)
+            name_label = QLabel(item.name)
+            name_label.setStyleSheet("font-size: 14px; font-weight: bold;")
+            name_row.addWidget(name_label)
+            name_row.addStretch()
+            layout.addLayout(name_row)
+        else:
+            cat_icons = {"food": "🍽️", "toy": "🎾", "medicine": "💊"}
+            icon = cat_icons.get(item.category.value, "📦")
+            name_label = QLabel(f"{icon} {item.name}")
+            name_label.setStyleSheet("font-size: 14px; font-weight: bold;")
+            layout.addWidget(name_label)
 
         effect_label = QLabel(f"{item.effect_stat} +{item.effect_value:.0f}")
         effect_label.setStyleSheet("font-size: 11px; color: #4CAF50;")
